@@ -66,6 +66,12 @@
         feedback.style.display = "block";
         var data = result && result.data;
         if (result && result.statusOk && data && data.ok === true) {
+          if (typeof gtag === "function") {
+            gtag("event", "generate_lead", {
+              form_id: form.id || "preview-form",
+              page_path: window.location.pathname || "/"
+            });
+          }
           feedback.textContent = "Thanks, we got your message and the office will contact you.";
           form.reset();
           var source = form.querySelector('input[name="source"]');

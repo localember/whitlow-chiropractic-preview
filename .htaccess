@@ -1,0 +1,21 @@
+# Whitlow Chiropractic static cutover.
+# Exact rules before any wildcard. This file has no wildcard rules.
+# One hop to https://www. Query strings are kept (QSA, and targets have no query of their own).
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ACME first: Let's Encrypt HTTP-01 must stay reachable over plain http.
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+# Exact path changes. Absolute https://www targets so a wrong host still finishes in one hop.
+RewriteRule ^accessibility/?$ https://www.whitlowchiropractic.com/ [R=301,L,QSA]
+RewriteRule ^anti-discrimination/?$ https://www.whitlowchiropractic.com/ [R=301,L,QSA]
+RewriteRule ^test-short/?$ https://www.whitlowchiropractic.com/ [R=301,L,QSA]
+RewriteRule ^test/?$ https://www.whitlowchiropractic.com/ [R=301,L,QSA]
+RewriteRule ^contact/?$ https://www.whitlowchiropractic.com/ [R=301,L,QSA]
+
+# Everything else: one hop from http or the bare domain to https://www, same path.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.whitlowchiropractic\.com$ [NC]
+RewriteRule ^ https://www.whitlowchiropractic.com%{REQUEST_URI} [R=301,L,QSA]
+</IfModule>

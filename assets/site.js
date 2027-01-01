@@ -44,8 +44,41 @@
         form.reportValidity();
         return;
       }
+      var pageField = form.querySelector('input[name="page"]');
+      if (pageField) pageField.value = window.location.pathname || "/";
       var feedback = form.querySelector(".form-feedback");
-      if (feedback) feedback.style.display = "block";
+      var button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      fetch(form.getAttribute("action") || "lead.php", {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" },
+        credentials: "same-origin"
+      }).then(function (res) {
+        return res.json().then(function (data) {
+          return data;
+        }, function () {
+          return null;
+        });
+      }).then(function (data) {
+        if (button) button.disabled = false;
+        if (!feedback) return;
+        feedback.style.display = "block";
+        if (data && data.ok) {
+          feedback.textContent = "Thanks, we got your message and the office will contact you.";
+          form.reset();
+          var source = form.querySelector('input[name="source"]');
+          if (source) source.value = "whitlowchiropractic.com";
+          if (pageField) pageField.value = window.location.pathname || "/";
+        } else {
+          feedback.textContent = (data && data.message) || "Please call the office and we will help you.";
+        }
+      }).catch(function () {
+        if (button) button.disabled = false;
+        if (!feedback) return;
+        feedback.style.display = "block";
+        feedback.textContent = "Please call the office and we will help you.";
+      });
     });
   });
 })();

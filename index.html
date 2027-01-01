@@ -455,15 +455,15 @@
 <div class="form-card" id="consultation">
 <h3>Request a Complimentary Phone Consultation</h3>
 <p class="office-sub">Share a few details below and our office will contact you as soon as possible.</p>
-<form action="#" class="preview-form" id="consultForm" method="post" novalidate="">
+<form action="lead.php" class="preview-form" id="consultForm" method="post" novalidate=""><div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="website_url-1">Website</label><input id="website_url-1" name="website_url" type="text" tabindex="-1" autocomplete="off"></div><input type="hidden" name="source" value="whitlowchiropractic.com"><input type="hidden" name="page" value="">
 <div class="form-row">
 <div class="field">
 <label for="firstName">First Name *</label>
-<input id="firstName" name="firstName" placeholder="First Name" required="" type="text"/>
+<input id="firstName" name="fname" placeholder="First Name" required="" type="text"/>
 </div>
 <div class="field">
 <label for="lastName">Last Name *</label>
-<input id="lastName" name="lastName" placeholder="Last Name" required="" type="text"/>
+<input id="lastName" name="lname" placeholder="Last Name" required="" type="text"/>
 </div>
 </div>
 <div class="form-row">
@@ -481,8 +481,8 @@
 <textarea id="message" name="message" placeholder="How Can We Help?" required=""></textarea>
 </div>
 <button class="btn btn-primary" style="width: 100%;" type="submit">Request Consultation</button>
-<p class="form-note">Preview only. This form does not send your message. Call <a href="tel:+17035288883">(703) 528-8883</a> to reach the office.</p>
-<div class="form-feedback" id="formFeedback" role="status">Nothing was sent. This is a preview form.</div>
+<p class="form-note">Call <a href="tel:+17035288883">(703) 528-8883</a> to reach the office.</p>
+<div class="form-feedback" id="formFeedback" role="status"></div>
 </form>
 </div>
 </div>

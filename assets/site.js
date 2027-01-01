@@ -56,22 +56,23 @@
         credentials: "same-origin"
       }).then(function (res) {
         return res.json().then(function (data) {
-          return data;
+          return { statusOk: res.ok, data: data };
         }, function () {
-          return null;
+          return { statusOk: res.ok, data: null };
         });
-      }).then(function (data) {
+      }).then(function (result) {
         if (button) button.disabled = false;
         if (!feedback) return;
         feedback.style.display = "block";
-        if (data && data.ok) {
+        var data = result && result.data;
+        if (result && result.statusOk && data && data.ok === true) {
           feedback.textContent = "Thanks, we got your message and the office will contact you.";
           form.reset();
           var source = form.querySelector('input[name="source"]');
           if (source) source.value = "whitlowchiropractic.com";
           if (pageField) pageField.value = window.location.pathname || "/";
         } else {
-          feedback.textContent = (data && data.message) || "Please call the office and we will help you.";
+          feedback.textContent = "Please call the office and we will help you.";
         }
       }).catch(function () {
         if (button) button.disabled = false;
